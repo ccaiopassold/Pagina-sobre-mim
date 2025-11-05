@@ -1,0 +1,248 @@
+:root {
+    --bg: #fafafa;
+    --text: #111;
+    --accent: #0077ff;
+    --overlay: rgba(0, 0, 0, 0.4);
+    --sidebar: #fff;
+  }
+  
+  body.dark {
+    --bg: #0e0e0e;
+    --text: #f0f0f0;
+    --accent: #66aaff;
+    --overlay: rgba(0, 0, 0, 0.6);
+    --sidebar: #1a1a1a;
+  }
+  
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: "Poppins", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    transition: background 0.3s, color 0.3s;
+  }
+  
+  /* Sidebar */
+  .sidebar {
+    width: 220px;
+    background: var(--sidebar);
+    border-right: 1px solid rgba(0, 0, 0, 0.1);
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    padding: 30px 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  
+  .logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 40px;
+    text-align: center;
+  }
+  
+  .profile-pic {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  
+  nav ul {
+    list-style: none;
+  }
+  
+  .menu-btn {
+    display: block;
+    padding: 10px 15px;
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.95rem;
+    border-radius: 6px;
+    transition: 0.2s;
+  }
+  
+  .menu-btn.active,
+  .menu-btn:hover {
+    background: var(--accent);
+    color: #fff;
+  }
+  
+  .theme-toggle {
+    display: flex;
+    justify-content: center;
+    padding: 10px 0;
+  }
+  
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 26px;
+  }
+  .switch input {
+    display: none;
+  }
+  
+  .slider {
+    position: absolute;
+    inset: 0;
+    cursor: pointer;
+    background: #ccc;
+    border-radius: 25px;
+    transition: 0.4s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5px;
+  }
+  
+  .slider .icon {
+    width: 14px;
+    height: 14px;
+    stroke-width: 2;
+    color: #fff;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+  }
+  .slider .sun {
+    opacity: 1;
+  }
+  .slider .moon {
+    opacity: 0;
+  }
+  
+  input:checked + .slider {
+    background: var(--accent);
+  }
+  input:checked + .slider .sun {
+    opacity: 0;
+  }
+  input:checked + .slider .moon {
+    opacity: 1;
+  }
+  
+  /* Main */
+  main {
+    margin-left: 220px;
+    width: calc(100% - 220px);
+  }
+  
+  /* Sections */
+  .section {
+    min-height: 100vh;
+    padding: 80px 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  
+  h2 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+  }
+  
+  p {
+    font-size: 1rem;
+    max-width: 700px;
+    line-height: 1.6;
+  }
+  
+  /* Hero */
+  .hero {
+    background: url("ponrte.jpg") center/cover;
+    position: relative;
+    color: #fff;
+    text-align: center;
+  }
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--overlay);
+  }
+  .hero .content {
+    position: relative;
+    z-index: 1;
+  }
+  .hero h1 {
+    font-size: 3rem;
+    letter-spacing: -1px;
+  }
+  .scroll-down {
+    display: inline-block;
+    margin-top: 25px;
+    color: #fff;
+    font-size: 2rem;
+    text-decoration: none;
+  }
+  
+  /* Gallery geral - quadros ocupando tela */
+  .gallery {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 0;
+  }
+  
+  .gallery img {
+    width: 100%;
+    height: 100vh;
+    object-fit: cover;
+    border: 3px solid #000;
+    border-radius: 0;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .gallery img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+  }
+  
+  /* Sobre mim - imagens em tela cheia com quadros */
+  #quem-sou .gallery img {
+    height: 100vh;
+  }
+  
+  /* Minhas metas - apenas duas imagens lado a lado */
+  #metas .gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  #metas .gallery img {
+    height: 100vh;
+  }
+  
+  /* Responsivo */
+  @media (max-width: 768px) {
+    .sidebar {
+      width: 70px;
+      padding: 20px 10px;
+    }
+    .logo span {
+      display: none;
+    }
+    main {
+      margin-left: 70px;
+    }
+    .section {
+      padding: 60px 30px;
+    }
+    .gallery img {
+      height: 60vh;
+    }
+  }
+  
